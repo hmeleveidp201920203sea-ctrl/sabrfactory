@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sabr Factory — Porter la Foi, Vivre la Patience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&family=Noto+Naskh+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --noir: #0a0a0a;
+    --blanc: #faf9f6;
+    --beige: #e8e0d0;
+    --beige-clair: #f4f0e8;
+    --or: #c9a84c;
+    --or-clair: #e8c97a;
+    --or-fonce: #9a7a2e;
+    --gris: #5a5a5a;
+    --gris-clair: #d4cfc5;
+    --font-serif: 'Cormorant Garamond', serif;
+    --font-sans: 'Jost', sans-serif;
+    --font-arabic: 'Noto Naskh Arabic', serif;
+    --transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--blanc);
+    color: var(--noir);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--beige); }
+  ::-webkit-scrollbar-thumb { background: var(--or); }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 1.5rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: var(--transition);
+    background: transparent;
+  }
+
+  nav.scrolled {
+    background: rgba(10, 10, 10, 0.96);
+    padding: 1rem 4rem;
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--blanc);
+    letter-spacing: 0.15em;
+    text-decoration: none;
+  }
+
+  .nav-logo span {
+    color: var(--or);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gris-clair);
+    text-decoration: none;
+    transition: var(--transition);
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--or);
+    transition: var(--transition);
+  }
+
+  .nav-links a:hover { color: var(--or); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cart {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .cart-btn {
+    background: var(--or);
+    color: var(--noir);
+    border: none;
+    padding: 0.6rem 1.4rem;
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .cart-btn:hover {
+    background: var(--or-clair);
+    transform: translateY(-1px);
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+
+  .hamburger span {
+    width: 24px;
+    height: 1px;
+    background: var(--blanc);
+    transition: var(--transition);
+  }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    background: var(--noir);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 50%, rgba(201, 168, 76, 0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(201, 168, 76, 0.05) 0%, transparent 50%),
+      linear-gradient(180deg, #0a0a0a 0%, #141210 50%, #0a0a0a 100%);
+  }
+
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image: 
+      repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(201,168,76,0.5) 60px, rgba(201,168,76,0.5) 61px),
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(201,168,76,0.5) 60px, rgba(201,168,76,0.5) 61px);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    max-width: 900px;
+  }
+
+  .hero-arabic {
+    font-family: var(--font-arabic);
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    color: var(--or);
+    opacity: 0.7;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+    display: block;
+    animation: fadeDown 1.2s ease forwards;
+  }
+
+  .hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 300;
+    color: var(--blanc);
+    line-height: 0.9;
+    letter-spacing: 0.04em;
+    margin-bottom: 1rem;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .hero-title .gold { color: var(--or); }
+
+  .hero-subtitle {
+    font-family: var(--font-sans);
+    font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+    font-weight: 300;
+    color: var(--gris-clair);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    margin-bottom: 3rem;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    gap: 1rem;
+    animation: fadeUp 1s 0.7s ease both;
+  }
+
+  .btn-primary {
+    background: var(--or);
+    color: var(--noir);
+    border: none;
+    padding: 1rem 2.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: var(--transition);
+  }
+
+  .btn-primary:hover {
+    background: var(--or-clair);
+    transform: translateY(-2px);
+    box-shadow: 0 15px 40px rgba(201,168,76,0.25);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--blanc);
+    border: 1px solid rgba(250,249,246,0.3);
+    padding: 1rem 2.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: var(--transition);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--or);
+    color: var(--or);
+    transform: translateY(-2px);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: fadeIn 1s 1.2s ease both;
+  }
+
+  .hero-scroll span {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--or), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-section {
+    background: var(--or);
+    padding: 0.9rem 0;
+    overflow: hidden;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    white-space: nowrap;
+    animation: marquee 25s linear infinite;
+  }
+
+  .marquee-item {
+    font-family: var(--font-serif);
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--noir);
+    letter-spacing: 0.15em;
+    padding: 0 2rem;
+    flex-shrink: 0;
+  }
+
+  .marquee-sep {
+    color: var(--noir);
+    opacity: 0.4;
+    padding: 0 0.5rem;
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    padding: 6rem 4rem;
+  }
+
+  .section-label {
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-desc {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: var(--gris);
+    max-width: 560px;
+  }
+
+  /* ── VALEURS ── */
+  #valeurs {
+    background: var(--noir);
+    color: var(--blanc);
+  }
+
+  .valeurs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-top: 4rem;
+  }
+
+  .valeur-card {
+    padding: 3.5rem;
+    border: 1px solid rgba(201,168,76,0.1);
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+  }
+
+  .valeur-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, transparent 60%);
+    opacity: 0;
+    transition: var(--transition);
+  }
+
+  .valeur-card:hover::before { opacity: 1; }
+  .valeur-card:hover { border-color: rgba(201,168,76,0.3); }
+
+  .valeur-num {
+    font-family: var(--font-serif);
+    font-size: 4rem;
+    font-weight: 300;
+    color: var(--or);
+    opacity: 0.2;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .valeur-arabic {
+    font-family: var(--font-arabic);
+    font-size: 2rem;
+    color: var(--or);
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .valeur-title {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--blanc);
+    margin-bottom: 0.75rem;
+  }
+
+  .valeur-text {
+    font-size: 0.85rem;
+    line-height: 1.9;
+    color: var(--gris-clair);
+    opacity: 0.7;
+  }
+
+  /* ── BOUTIQUE ── */
+  #boutique {
+    background: var(--beige-clair);
+  }
+
+  .boutique-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+  }
+
+  .filter-tabs {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .filter-tab {
+    padding: 0.5rem 1.2rem;
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: 1px solid var(--gris-clair);
+    background: transparent;
+    color: var(--gris);
+    transition: var(--transition);
+  }
+
+  .filter-tab.active,
+  .filter-tab:hover {
+    background: var(--noir);
+    color: var(--blanc);
+    border-color: var(--noir);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    background: var(--blanc);
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 30px 60px rgba(10,10,10,0.1);
+  }
+
+  .product-image {
+    aspect-ratio: 3/4;
+    background: var(--beige);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .product-icon {
+    font-family: var(--font-arabic);
+    font-size: 4rem;
+    color: var(--or);
+    opacity: 0.25;
+    transition: var(--transition);
+  }
+
+  .product-card:hover .product-icon {
+    opacity: 0.45;
+    transform: scale(1.05);
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: var(--or);
+    color: var(--noir);
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+  }
+
+  .product-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10,10,10,0.75);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    opacity: 0;
+    transition: var(--transition);
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .product-card:hover .product-overlay { opacity: 1; }
+
+  .product-hadith {
+    font-family: var(--font-arabic);
+    font-size: 1rem;
+    color: var(--or);
+    line-height: 1.8;
+  }
+
+  .product-hadith-fr {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.8rem;
+    color: var(--gris-clair);
+    line-height: 1.7;
+  }
+
+  .overlay-btn {
+    background: var(--or);
+    color: var(--noir);
+    border: none;
+    padding: 0.65rem 1.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 0.5rem;
+  }
+
+  .overlay-btn:hover { background: var(--or-clair); }
+
+  .product-info {
+    padding: 1.25rem 1.25rem 1.5rem;
+  }
+
+  .product-category {
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 0.35rem;
+  }
+
+  .product-name {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--noir);
+    margin-bottom: 0.25rem;
+  }
+
+  .product-name-ar {
+    font-family: var(--font-arabic);
+    font-size: 0.9rem;
+    color: var(--gris);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .product-price {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    color: var(--or-fonce);
+    font-weight: 500;
+  }
+
+  /* ── MODAL PRODUIT ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,10,10,0.85);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(8px);
+  }
+
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal {
+    background: var(--blanc);
+    max-width: 860px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+  }
+
+  .modal-overlay.open .modal { transform: translateY(0); }
+
+  .modal-image {
+    background: var(--beige);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    position: relative;
+  }
+
+  .modal-image-icon {
+    font-family: var(--font-arabic);
+    font-size: 7rem;
+    color: var(--or);
+    opacity: 0.3;
+  }
+
+  .modal-content {
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--blanc);
+    z-index: 10;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.5);
+    border-radius: 50%;
+  }
+
+  .modal-category {
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--or);
+  }
+
+  .modal-name {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--noir);
+    line-height: 1.1;
+  }
+
+  .modal-name-ar {
+    font-family: var(--font-arabic);
+    font-size: 1.4rem;
+    color: var(--gris);
+  }
+
+  .modal-price {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    color: var(--or-fonce);
+  }
+
+  .modal-desc {
+    font-size: 0.85rem;
+    line-height: 1.9;
+    color: var(--gris);
+    border-left: 2px solid var(--or);
+    padding-left: 1rem;
+  }
+
+  .modal-story-title {
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--noir);
+    font-weight: 500;
+  }
+
+  .modal-story {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--gris);
+  }
+
+  .modal-islamic {
+    background: var(--beige);
+    padding: 1.25rem;
+    text-align: center;
+  }
+
+  .modal-islamic-ar {
+    font-family: var(--font-arabic);
+    font-size: 1.1rem;
+    color: var(--or-fonce);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .modal-islamic-fr {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--gris);
+  }
+
+  .modal-add-btn {
+    background: var(--noir);
+    color: var(--blanc);
+    border: none;
+    padding: 1rem;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: var(--transition);
+    width: 100%;
+  }
+
+  .modal-add-btn:hover {
+    background: var(--or);
+    color: var(--noir);
+  }
+
+  /* ── À PROPOS ── */
+  #apropos {
+    background: var(--noir);
+    color: var(--blanc);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .apropos-visual {
+    position: relative;
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, #1a1610 0%, #2a2218 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .apropos-visual::before {
+    content: '';
+    position: absolute;
+    inset: 1.5rem;
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .apropos-arabic-bg {
+    font-family: var(--font-arabic);
+    font-size: 10rem;
+    color: var(--or);
+    opacity: 0.06;
+    position: absolute;
+    line-height: 1;
+  }
+
+  .apropos-center-text {
+    position: relative;
+    text-align: center;
+  }
+
+  .apropos-center-text .big-arabic {
+    font-family: var(--font-arabic);
+    font-size: 4rem;
+    color: var(--or);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .apropos-center-text p {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--gris-clair);
+    letter-spacing: 0.1em;
+  }
+
+  .apropos-content .section-title { color: var(--blanc); }
+
+  .apropos-text {
+    font-size: 0.88rem;
+    line-height: 2;
+    color: rgba(250,249,246,0.65);
+    margin-bottom: 1.5rem;
+  }
+
+  .apropos-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .stat-num {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--or);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(250,249,246,0.45);
+  }
+
+  /* ── STORYTELLING ── */
+  #storytelling {
+    background: var(--beige-clair);
+    text-align: center;
+  }
+
+  .story-intro {
+    max-width: 700px;
+    margin: 0 auto 5rem;
+  }
+
+  .story-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .story-card {
+    background: var(--blanc);
+    padding: 3rem 2.5rem;
+    text-align: left;
+    position: relative;
+    transition: var(--transition);
+  }
+
+  .story-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--or);
+    transition: var(--transition);
+  }
+
+  .story-card:hover::after { width: 100%; }
+  .story-card:hover { box-shadow: 0 20px 50px rgba(10,10,10,0.07); }
+
+  .story-card-arabic {
+    font-family: var(--font-arabic);
+    font-size: 2.5rem;
+    color: var(--or);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .story-card-title {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+  }
+
+  .story-card-sub {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 1.25rem;
+  }
+
+  .story-card-text {
+    font-size: 0.85rem;
+    line-height: 1.9;
+    color: var(--gris);
+  }
+
+  /* ── QUOTE SECTION ── */
+  .quote-section {
+    background: var(--or);
+    padding: 5rem 4rem;
+    text-align: center;
+  }
+
+  .quote-arabic {
+    font-family: var(--font-arabic);
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    color: var(--noir);
+    margin-bottom: 1.5rem;
+    display: block;
+    line-height: 1.8;
+  }
+
+  .quote-fr {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    color: rgba(10,10,10,0.7);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  .quote-source {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(10,10,10,0.5);
+    margin-top: 1.5rem;
+    display: block;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--blanc);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .contact-info h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-info p {
+    font-size: 0.88rem;
+    line-height: 1.9;
+    color: var(--gris);
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .contact-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .contact-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--or);
+    border-radius: 50%;
+    margin-top: 0.45rem;
+    flex-shrink: 0;
+  }
+
+  .contact-item-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 0.2rem;
+  }
+
+  .contact-item-value {
+    font-size: 0.88rem;
+    color: var(--noir);
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-group label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    border: 1px solid var(--gris-clair);
+    background: var(--blanc);
+    padding: 0.85rem 1rem;
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    color: var(--noir);
+    outline: none;
+    transition: var(--transition);
+    width: 100%;
+    appearance: none;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--or);
+  }
+
+  .form-group textarea {
+    resize: none;
+    height: 120px;
+    line-height: 1.7;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .submit-btn {
+    background: var(--noir);
+    color: var(--blanc);
+    border: none;
+    padding: 1.1rem;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 0.5rem;
+  }
+
+  .submit-btn:hover {
+    background: var(--or);
+    color: var(--noir);
+  }
+
+  /* ── NEWSLETTER ── */
+  .newsletter-section {
+    background: var(--noir);
+    padding: 4rem;
+    text-align: center;
+  }
+
+  .newsletter-section h3 {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--blanc);
+    margin-bottom: 0.5rem;
+  }
+
+  .newsletter-section p {
+    font-size: 0.85rem;
+    color: rgba(250,249,246,0.5);
+    margin-bottom: 2rem;
+  }
+
+  .newsletter-form {
+    display: flex;
+    max-width: 420px;
+    margin: 0 auto;
+    gap: 0;
+  }
+
+  .newsletter-form input {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-right: none;
+    color: var(--blanc);
+    padding: 0.85rem 1.25rem;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    outline: none;
+  }
+
+  .newsletter-form input::placeholder { color: rgba(255,255,255,0.3); }
+
+  .newsletter-form button {
+    background: var(--or);
+    color: var(--noir);
+    border: none;
+    padding: 0.85rem 1.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .newsletter-form button:hover { background: var(--or-clair); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050505;
+    padding: 4rem 4rem 2rem;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    margin-bottom: 2rem;
+  }
+
+  .footer-brand h3 {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--blanc);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-brand h3 span { color: var(--or); }
+
+  .footer-brand .brand-arabic {
+    font-family: var(--font-arabic);
+    font-size: 1.2rem;
+    color: var(--or);
+    opacity: 0.6;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .footer-brand p {
+    font-size: 0.82rem;
+    line-height: 1.8;
+    color: rgba(250,249,246,0.4);
+    max-width: 280px;
+  }
+
+  .footer-col h4 {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 1.25rem;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .footer-col ul a {
+    font-size: 0.82rem;
+    color: rgba(250,249,246,0.4);
+    text-decoration: none;
+    transition: var(--transition);
+  }
+
+  .footer-col ul a:hover { color: var(--or); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-bottom p {
+    font-size: 0.72rem;
+    color: rgba(250,249,246,0.25);
+  }
+
+  .footer-bottom .or { color: var(--or); }
+
+  .social-links {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .social-link {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(250,249,246,0.4);
+    text-decoration: none;
+    font-size: 0.7rem;
+    transition: var(--transition);
+  }
+
+  .social-link:hover {
+    border-color: var(--or);
+    color: var(--or);
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--noir);
+    color: var(--blanc);
+    padding: 1rem 1.5rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    z-index: 9999;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: 320px;
+  }
+
+  .toast.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .toast-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--or);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── MOBILE MENU ── */
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    background: var(--noir);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    transform: translateX(100%);
+    transition: transform 0.4s ease;
+  }
+
+  .mobile-menu.open { transform: translateX(0); }
+
+  .mobile-menu a {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--blanc);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    transition: var(--transition);
+  }
+
+  .mobile-menu a:hover { color: var(--or); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 0.7; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.3); }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    .products-grid { grid-template-columns: repeat(3, 1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.5rem 2rem; }
+    nav.scrolled { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    .cart-btn { display: none; }
+    .hamburger { display: flex; }
+    section { padding: 4rem 2rem; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .valeurs-grid { grid-template-columns: 1fr; }
+    #apropos { grid-template-columns: 1fr; gap: 3rem; }
+    .apropos-visual { display: none; }
+    #contact { grid-template-columns: 1fr; gap: 3rem; }
+    .story-cards { grid-template-columns: 1fr; }
+    .modal { grid-template-columns: 1fr; }
+    .modal-image { min-height: 250px; }
+    .boutique-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+
+  @media (max-width: 600px) {
+    .products-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .hero-cta { flex-direction: column; width: 100%; }
+    .btn-primary, .btn-outline { width: 100%; text-align: center; }
+    .apropos-stats { grid-template-columns: repeat(3, 1fr); }
+    .form-row { grid-template-columns: 1fr; }
+    section { padding: 3rem 1.25rem; }
+    .quote-section { padding: 3rem 1.5rem; }
+    .newsletter-section { padding: 3rem 1.5rem; }
+    footer { padding: 3rem 1.5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">SABR <span>FACTORY</span></a>
+  <ul class="nav-links">
+    <li><a href="#boutique">Boutique</a></li>
+    <li><a href="#storytelling">Valeurs</a></li>
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-cart">
+    <button class="cart-btn">Panier (0)</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#boutique" onclick="closeMobile()">Boutique</a>
+  <a href="#storytelling" onclick="closeMobile()">Valeurs</a>
+  <a href="#apropos" onclick="closeMobile()">À propos</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <span class="hero-arabic">صَبْرٌ جَمِيلٌ</span>
+    <h1 class="hero-title">
+      Porter la <span class="gold">Foi,</span><br>
+      Vivre la Patience
+    </h1>
+    <p class="hero-subtitle">Chaque vêtement raconte une histoire d'âme</p>
+    <div class="hero-cta">
+      <a href="#boutique" class="btn-primary">Découvrir la collection</a>
+      <a href="#storytelling" class="btn-outline">Notre philosophie</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Défiler</span>
+  </div>
+</section>
+
+<!-- ══ MARQUEE ══ -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">صبر — PATIENCE</span>
+    <span class="marquee-item">·</span>
+    <span class="marquee-item">إيمان — FOI</span>
+    <span class="marquee-item">·</span>
+    <span class="marquee-item">توكل — CONFIANCE EN ALLAH</span>
+    <span class="marquee-item">·</span>
+    <span class="marquee-item">رحمة — MISÉRICORDE</span>
+    <span class="marquee-item">·</span>
+    <span class="marquee-item">شكر — GRATITUDE</span>
+    <span class="marquee-item">·</span>
+    <span class="marquee-item">يقين — CERTITUDE</span>
+    <span class="marquee-item">·</span>
+    <span class="marquee-item">صبر — PATIENCE</span>
+    <span class="marquee-item">·</span>
+    <span class="marquee-item">إيمان — FOI</span>
+    <span class="marquee-item">·</span>
+    <span class="marquee-item">توكل — CONFIANCE EN ALLAH</span>
+    <span class="marquee-item">·</span>
+    <span class="marquee-item">رحمة — MISÉRICORDE</span>
+    <span class="marquee-item">·</span>
+    <span class="marquee-item">شكر — GRATITUDE</span>
+    <span class="marquee-item">·</span>
+    <span class="marquee-item">يقين — CERTITUDE</span>
+    <span class="marquee-item">·</span>
+  </div>
+</div>
+
+<!-- ══ VALEURS ══ -->
+<section id="valeurs">
+  <div class="reveal">
+    <span class="section-label">Notre fondation</span>
+    <h2 class="section-title" style="color: var(--blanc)">Les piliers de<br>Sabr Factory</h2>
+  </div>
+  <div class="valeurs-grid reveal">
+    <div class="valeur-card">
+      <div class="valeur-num">01</div>
+      <span class="valeur-arabic">الصبر</span>
+      <h3 class="valeur-title">La Patience — Sabr</h3>
+      <p class="valeur-text">Al-Sabr, la patience, n'est pas la résignation passive. C'est la force tranquille du croyant qui avance malgré l'épreuve, qui sourit malgré la douleur, qui espère malgré la nuit. Chaque vêtement Sabr Factory est une armure douce pour l'âme qui persévère.</p>
+    </div>
+    <div class="valeur-card">
+      <div class="valeur-num">02</div>
+      <span class="valeur-arabic">الإيمان</span>
+      <h3 class="valeur-title">La Foi — Iman</h3>
+      <p class="valeur-text">L'Iman est cette lumière intérieure qui ne s'éteint jamais. Porter nos créations, c'est porter un rappel constant : Allah est avec toi. Dans la joie comme dans l'épreuve, ta foi est ton bouclier et ta lumière dans l'obscurité.</p>
+    </div>
+    <div class="valeur-card">
+      <div class="valeur-num">03</div>
+      <span class="valeur-arabic">التوكل</span>
+      <h3 class="valeur-title">La Confiance — Tawakkul</h3>
+      <p class="valeur-text">Attache ton chameau, puis fais confiance à Allah. Le Tawakkul, c'est agir avec tout son cœur et remettre le résultat à Celui qui sait ce qui est meilleur pour nous. Nos designs incarnent cet équilibre entre effort humain et abandon divin.</p>
+    </div>
+    <div class="valeur-card">
+      <div class="valeur-num">04</div>
+      <span class="valeur-arabic">الشكر</span>
+      <h3 class="valeur-title">La Gratitude — Shukr</h3>
+      <p class="valeur-text">"Si vous êtes reconnaissants, J'augmenterai pour vous." Porter un vêtement Sabr Factory, c'est aussi porter la gratitude comme mode de vie. Chaque matin, chaque souffle est un cadeau. Nos créations te rappellent de chérir ce que tu as.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BOUTIQUE ══ -->
+<section id="boutique">
+  <div class="boutique-header reveal">
+    <div>
+      <span class="section-label">Collection 2025</span>
+      <h2 class="section-title">La Boutique</h2>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterProducts('tous', this)">Tous</button>
+      <button class="filter-tab" onclick="filterProducts('hoodie', this)">Hoodies</button>
+      <button class="filter-tab" onclick="filterProducts('tshirt', this)">T-Shirts</button>
+      <button class="filter-tab" onclick="filterProducts('ensemble', this)">Ensembles</button>
+      <button class="filter-tab" onclick="filterProducts('autre', this)">Autres</button>
+    </div>
+  </div>
+  <div class="products-grid" id="productsGrid">
+    <!-- Produits injectés par JS -->
+  </div>
+</section>
+
+<!-- ══ QUOTE SECTION ══ -->
+<div class="quote-section reveal">
+  <span class="quote-arabic">إِنَّ مَعَ الْعُسْرِ يُسْرًا</span>
+  <p class="quote-fr">"Certes, avec la difficulté vient la facilité."</p>
+  <span class="quote-source">Sourate Al-Inshirah — Verset 6</span>
+</div>
+
+<!-- ══ STORYTELLING ══ -->
+<section id="storytelling">
+  <div class="story-intro reveal">
+    <span class="section-label">Notre philosophie</span>
+    <h2 class="section-title">Des vêtements qui ont une âme</h2>
+    <p class="section-desc" style="margin: 0 auto; text-align: center">Chez Sabr Factory, nous croyons que ce que tu portes doit te rappeler qui tu es et Qui t'a créé. Chaque couture est une intention, chaque tissu une prière silencieuse.</p>
+  </div>
+  <div class="story-cards">
+    <div class="story-card reveal">
+      <span class="story-card-arabic">قصة</span>
+      <div class="story-card-sub">Storytelling islamique</div>
+      <h3 class="story-card-title">Chaque vêtement a une histoire</h3>
+      <p class="story-card-text">Inspirés des grandes épreuves et victoires de l'histoire islamique, nos designs racontent des histoires de résilience, de foi et de triomphe intérieur. Porter Sabr Factory, c'est porter l'héritage d'une civilisation entière.</p>
+    </div>
+    <div class="story-card reveal">
+      <span class="story-card-arabic">ذكر</span>
+      <div class="story-card-sub">Rappel constant</div>
+      <h3 class="story-card-title">Un dhikr que tu portes</h3>
+      <p class="story-card-text">Chaque pièce est imprégnée d'un verset, d'un hadith ou d'un rappel soigneusement choisi. Ce n'est pas seulement un vêtement : c'est un dhikr que tu portes sur toi tout au long de ta journée.</p>
+    </div>
+    <div class="story-card reveal">
+      <span class="story-card-arabic">نية</span>
+      <div class="story-card-sub">L'intention première</div>
+      <h3 class="story-card-title">La niyya dans chaque création</h3>
+      <p class="story-card-text">Chaque vêtement est pensé avec la niyya d'être un rappel bénéfique. Notre intention est que porter nos créations soit une source de bien pour toi et d'inspiration pour ceux qui t'entourent.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ À PROPOS ══ -->
+<section id="apropos">
+  <div class="apropos-visual reveal">
+    <div class="apropos-arabic-bg">صبر</div>
+    <div class="apropos-center-text">
+      <span class="big-arabic">صبر فاكتوري</span>
+      <p>Porter la foi,<br>vivre la patience</p>
+    </div>
+  </div>
+  <div class="apropos-content reveal">
+    <span class="section-label">Notre histoire</span>
+    <h2 class="section-title">Nés de la patience,<br>portés par la foi</h2>
+    <p class="apropos-text">Sabr Factory est née d'une nuit de larmes et d'une aube de lumière. Son fondateur, après une période d'épreuve intense, a trouvé dans le concept du Sabr une force transformatrice. L'idée était simple : et si les vêtements que l'on porte pouvaient être des rappels constants de ce qui compte vraiment ?</p>
+    <p class="apropos-text">Chaque collection est une lettre d'amour à ceux qui traversent des épreuves. À ceux qui continuent malgré la fatigue, qui font du sujud les yeux baignés de larmes, qui lisent le Coran la gorge serrée. Vous n'êtes pas seuls.</p>
+    <p class="apropos-text">Nos vêtements sont conçus pour être portés avec fierté dans tous les espaces de ta vie — la rue, le travail, la mosquée — car l'Islam n'est pas une religion de cachette, mais une lumière à partager.</p>
+    <div class="apropos-stats">
+      <div>
+        <span class="stat-num">20+</span>
+        <span class="stat-label">Créations uniques</span>
+      </div>
+      <div>
+        <span class="stat-num">∞</span>
+        <span class="stat-label">Rappels islamiques</span>
+      </div>
+      <div>
+        <span class="stat-num">1</span>
+        <span class="stat-label">Vision : la satisfaction d'Allah</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div class="contact-info reveal">
+    <span class="section-label">Nous écrire</span>
+    <h2>Parle-nous,<br>nous t'écoutons.</h2>
+    <p>Une question sur une commande ? Tu veux collaborer avec nous ? Tu as une épreuve à partager ? Notre équipe est là, avec bienveillance et présence.</p>
+    <div class="contact-detail">
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-value">salam@sabrfactory.com</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <div>
+          <div class="contact-item-label">Instagram</div>
+          <div class="contact-item-value">@sabrfactory</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <div>
+          <div class="contact-item-label">Livraison</div>
+          <div class="contact-item-value">France, Belgique, Maroc, Monde entier</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <div>
+          <div class="contact-item-label">Réponse</div>
+          <div class="contact-item-value">Sous 24h, بإذن الله</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-form reveal">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Prénom</label>
+        <input type="text" placeholder="Mohamed">
+      </div>
+      <div class="form-group">
+        <label>Nom</label>
+        <input type="text" placeholder="Al-Amin">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" placeholder="ton@email.com">
+    </div>
+    <div class="form-group">
+      <label>Sujet</label>
+      <select>
+        <option>Commande</option>
+        <option>Collaboration</option>
+        <option>Question produit</option>
+        <option>Autre</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea placeholder="Écris-nous avec bienveillance..."></textarea>
+    </div>
+    <button class="submit-btn" onclick="submitForm()">Envoyer le message</button>
+  </div>
+</section>
+
+<!-- ══ NEWSLETTER ══ -->
+<div class="newsletter-section reveal">
+  <h3>Rejoins la communauté Sabr</h3>
+  <p>Nouveautés, rappels islamiques et offres exclusives — directement dans ta boîte mail</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="ton@email.com">
+    <button onclick="subscribeNewsletter()">S'inscrire</button>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <h3>SABR <span>FACTORY</span></h3>
+      <span class="brand-arabic">مصنع الصبر</span>
+      <p>Porter la foi, vivre la patience. Chaque vêtement est un rappel, chaque porter est une intention.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#boutique">Boutique</a></li>
+        <li><a href="#storytelling">Valeurs</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Collections</h4>
+      <ul>
+        <li><a href="#boutique">Hoodies</a></li>
+        <li><a href="#boutique">T-Shirts</a></li>
+        <li><a href="#boutique">Ensembles</a></li>
+        <li><a href="#boutique">Éditions limitées</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Informations</h4>
+      <ul>
+        <li><a href="#">Livraison</a></li>
+        <li><a href="#">Retours</a></li>
+        <li><a href="#">Guide des tailles</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Sabr Factory. Fait avec <span class="or">❤</span> et du Sabr.</p>
+    <div class="social-links">
+      <a href="#" class="social-link">IG</a>
+      <a href="#" class="social-link">TT</a>
+      <a href="#" class="social-link">FB</a>
+      <a href="#" class="social-link">YT</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ MODAL ══ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalContent">
+    <div class="modal-image">
+      <div class="modal-image-icon" id="modalIcon">صبر</div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-content">
+      <div class="modal-category" id="modalCategory">Hoodie</div>
+      <div class="modal-name" id="modalName">Nom du produit</div>
+      <div class="modal-name-ar" id="modalNameAr">اسم عربي</div>
+      <div class="modal-price" id="modalPrice">€59</div>
+      <div class="modal-desc" id="modalDesc">Description du produit</div>
+      <div class="modal-story-title">HISTOIRE</div>
+      <div class="modal-story" id="modalStory">L'histoire du produit...</div>
+      <div class="modal-islamic">
+        <span class="modal-islamic-ar" id="modalIslamicAr">آية أو حديث</span>
+        <div class="modal-islamic-fr" id="modalIslamicFr">Traduction</div>
+      </div>
+      <button class="modal-add-btn" onclick="addToCart()">Ajouter au panier</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TOAST ══ -->
+<div class="toast" id="toast">
+  <div class="toast-dot"></div>
+  <span id="toastMsg">Action effectuée</span>
+</div>
+
+<script>
+// ── DONNÉES PRODUITS ──
+const products = [
+  {
+    id: 1, category: "hoodie",
+    name: "Al-Qayyim", nameAr: "القيّوم",
+    price: 65, badge: "Nouveau",
+    icon: "القيّوم",
+    desc: "Hoodie oversize en coton lourd 400g. La calligraphie 'Al-Qayyim' — Celui qui subsiste par Lui-même — brodée en fil doré sur le dos. Coupe ample et épurée.",
+    story: "Il y avait un étudiant en médecine qui passait ses nuits à réviser, épuisé, les yeux rouges. Un soir, avant de s'effondrer, il releva la tête vers le ciel et chuchota : 'Ya Qayyim, maintiens-moi.' Une force tranquille envahit sa poitrine. Il continua.",
+    islamicAr: "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ",
+    islamicFr: "Allah — pas de divinité sauf Lui, le Vivant, Celui qui subsiste par Lui-même. (Sourate Al-Baqara, 2:255)"
+  },
+  {
+    id: 2, category: "tshirt",
+    name: "Sabir", nameAr: "صابر",
+    price: 42,
+    icon: "صابر",
+    desc: "T-shirt premium en coton biologique 200g. Coupe droite. Inscription 'صابر' (Celui qui est patient) imprimée en sérigraphie dorée sur la poitrine gauche.",
+    story: "Une mère seule avec trois enfants. Chaque soir elle pleurait, chaque matin elle se levait et souriait à ses enfants. Elle n'avait pas le droit de montrer l'épuisement. Son seul soutien : sa certitude qu'Allah voyait tout.",
+    islamicAr: "إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",
+    islamicFr: "Certes, Allah est avec les patients. (Sourate Al-Baqara, 2:153)"
+  },
+  {
+    id: 3, category: "hoodie",
+    name: "Tawakkul", nameAr: "توكّل",
+    price: 68,
+    icon: "توكل",
+    desc: "Hoodie crème à capuche doublée. Broderie 'توكل' en fil beige sur la manche gauche. Poche kangourou avec broderie intérieure discrète.",
+    story: "Il avait tout planifié. Le business plan, les investisseurs, les partenaires. Tout s'est effondré en une semaine. Il a tout perdu sauf sa foi. Il s'est tourné vers Allah les mains vides. Deux ans plus tard, il avait construit quelque chose de bien plus grand.",
+    islamicAr: "وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ",
+    islamicFr: "Quiconque place sa confiance en Allah, Il lui suffit. (Sourate At-Talaq, 65:3)"
+  },
+  {
+    id: 4, category: "ensemble",
+    name: "Salam Set", nameAr: "السلام",
+    price: 110, badge: "Best seller",
+    icon: "السلام",
+    desc: "Ensemble jogging premium : veste zippée + pantalon en coton molletonné. Design épuré avec 'السلام' brodé sur la veste. Coloris : noir charbon / détails dorés.",
+    story: "Le Prophète ﷺ répandait le salam à tous, connu ou inconnu. Un simple mot qui réchauffe les cœurs et ouvre les portes. Ce set est fait pour celui qui veut porter la paix partout où il va.",
+    islamicAr: "أَفْشُوا السَّلَامَ بَيْنَكُمْ",
+    islamicFr: "Répandez le salut entre vous. (Rapporté par Muslim)"
+  },
+  {
+    id: 5, category: "tshirt",
+    name: "Dhikr", nameAr: "ذكر",
+    price: 39,
+    icon: "ذكر",
+    desc: "T-shirt oversized à col large. Les 99 noms d'Allah imprimés en minuscule tout autour du col, comme un rappel permanent proche du visage.",
+    story: "Un jeune homme anxieux, le cœur serré. Il a commencé le dhikr sans y croire vraiment. Subhan Allah, Alhamdulillah, Allahu Akbar. Après trois semaines, il ne reconnaissait plus son ancienne anxiété.",
+    islamicAr: "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+    islamicFr: "C'est par le rappel d'Allah que les cœurs trouvent la quiétude. (Sourate Ar-Ra'd, 13:28)"
+  },
+  {
+    id: 6, category: "hoodie",
+    name: "Fajr", nameAr: "الفجر",
+    price: 72, badge: "Édition limitée",
+    icon: "الفجر",
+    desc: "Hoodie midnight blue foncé. Design inspiré de l'aurore : dégradé subtil brodé et l'inscription 'الفجر' sur le capuchon. Pour ceux qui se lèvent avant le soleil.",
+    story: "Fajr. Ce moment où le monde dort encore. Où le silence est sacré. Où tu te retrouves seul face à ton Seigneur. Ce hoodie est fait pour les guerriers de l'aube, ceux qui ne ratent jamais Fajr.",
+    islamicAr: "وَقُرْآنَ الْفَجْرِ ۖ إِنَّ قُرْآنَ الْفَجْرِ كَانَ مَشْهُودًا",
+    islamicFr: "Et la récitation de l'aurore — car la récitation de l'aurore est attestée (par les anges). (Sourate Al-Isra, 17:78)"
+  },
+  {
+    id: 7, category: "tshirt",
+    name: "Umma", nameAr: "أمّة",
+    price: 44,
+    icon: "أمّة",
+    desc: "T-shirt blanc immaculé. Le mot 'أمّة' en grande calligraphie sur le dos. Un vêtement qui rappelle notre appartenance à une communauté globale de 1.8 milliard d'âmes.",
+    story: "Quand tu traverses une ville inconnue, dans un pays étranger, et que tu croises quelqu'un avec un hijab ou une barbe — vous vous souriez. Vous ne vous connaissez pas, mais vous appartenez à la même famille. C'est l'Umma.",
+    islamicAr: "كُنتُمْ خَيْرَ أُمَّةٍ أُخْرِجَتْ لِلنَّاسِ",
+    islamicFr: "Vous êtes la meilleure communauté qu'on ait fait surgir pour les hommes. (Sourate Ali 'Imran, 3:110)"
+  },
+  {
+    id: 8, category: "ensemble",
+    name: "Yaqin Set", nameAr: "يقين",
+    price: 115,
+    icon: "يقين",
+    desc: "Ensemble luxe : hoodie zippé côtelé + jogger assorti. Coloris beige sable. Broderie 'يقين' (certitude) en doré sur la poitrine. Tissu premium chaud et doux.",
+    story: "La certitude — Yaqin — c'est ce que le croyant possède quand les preuves ne suffisent plus aux autres. Ibrahim ﷺ dans le feu, sa certitude était telle que le feu devint fraîcheur. C'est ça, le Yaqin.",
+    islamicAr: "وَبِالْآخِرَةِ هُمْ يُوقِنُونَ",
+    islamicFr: "Et ce sont eux qui ont la certitude en la vie future. (Sourate Al-Baqara, 2:4)"
+  },
+  {
+    id: 9, category: "autre",
+    name: "Noor Cap", nameAr: "نور",
+    price: 28,
+    icon: "نور",
+    desc: "Casquette 6 panneaux en coton brossé. Broderie 'نور' (lumière) en fil doré sur la face avant. Dos ajustable. Couleur : noir profond.",
+    story: "La nuit la plus longue prend fin. Après l'épreuve, la lumière. Ce n'est pas une métaphore — c'est une promesse divine. La casquette Noor est pour ceux qui ont traversé l'obscurité et qui en sont sortis transformés.",
+    islamicAr: "اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ",
+    islamicFr: "Allah est la Lumière des cieux et de la terre. (Sourate An-Nur, 24:35)"
+  },
+  {
+    id: 10, category: "hoodie",
+    name: "Muhajir", nameAr: "مهاجر",
+    price: 69,
+    icon: "مهاجر",
+    desc: "Hoodie cargo surdimensionné avec poches latérales. Coloris gris anthracite. 'مهاجر' brodé dans le dos — pour ceux qui ont tout quitté pour quelque chose de plus grand.",
+    story: "Ils ont tout laissé derrière. Leurs maisons, leurs familles, leurs terres. Les Muhajiroun ont migré pour préserver leur foi. Aujourd'hui, combien d'entre nous font face à des sacrifices pour leurs valeurs ? Tu n'es pas seul dans cette hijra.",
+    islamicAr: "وَمَن يُهَاجِرْ فِي سَبِيلِ اللَّهِ يَجِدْ فِي الْأَرْضِ مُرَاغَمًا كَثِيرًا",
+    islamicFr: "Quiconque émigre dans le sentier d'Allah trouvera sur terre maint refuge et abondance. (Sourate An-Nisa, 4:100)"
+  },
+  {
+    id: 11, category: "tshirt",
+    name: "Istiqama", nameAr: "استقامة",
+    price: 46,
+    icon: "استقامة",
+    desc: "T-shirt longline en modal doux. Inscription 'استقامة' (droiture, rectitude) sur toute la longueur du bras en écriture fine. Coupe élégante et moderne.",
+    story: "Le Prophète ﷺ a dit : 'Dis : Je crois en Allah, puis sois droit.' Une phrase simple. Une vie entière de travail. L'Istiqama n'est pas la perfection — c'est la direction. Toujours vers Lui.",
+    islamicAr: "قُلْ آمَنتُ بِاللَّهِ ثُمَّ اسْتَقِمْ",
+    islamicFr: "Dis : Je crois en Allah, puis sois droit. (Rapporté par Muslim)"
+  },
+  {
+    id: 12, category: "hoodie",
+    name: "Jannah", nameAr: "جنّة",
+    price: 74, badge: "Coup de cœur",
+    icon: "جنّة",
+    desc: "Hoodie en velours côtelé doux, coloris vert olive foncé. Broderie florale dorée avec 'جنّة' au centre. Une pièce luxueuse qui rappelle que le meilleur est à venir.",
+    story: "Quand tout est dur, quand les larmes ne s'arrêtent plus, quand tu ne vois plus d'issue — rappelle-toi : tu ne travailles pas pour ce monde. Tu travailles pour un jardin dont la beauté dépasse toute imagination. Tiens bon.",
+    islamicAr: "وَجَنَّةٍ عَرْضُهَا السَّمَاوَاتُ وَالْأَرْضُ",
+    islamicFr: "Un jardin dont la largeur égale les cieux et la terre. (Sourate Ali 'Imran, 3:133)"
+  },
+  {
+    id: 13, category: "tshirt",
+    name: "Rahma", nameAr: "رحمة",
+    price: 41,
+    icon: "رحمة",
+    desc: "T-shirt crop à col rond en coton doux, disponible en blanc cassé et rose poudré. 'رحمة' brodé délicatement sur l'épaule. Conçu pour elle.",
+    story: "La Rahma, c'est la miséricorde qui engendre la vie. C'est l'amour inconditionnel d'une mère pour son enfant. C'est aussi le nom d'Allah : Ar-Rahman, Ar-Rahim. Porter ce t-shirt, c'est rappeler que tu mérites d'être traité avec douceur.",
+    islamicAr: "وَرَحْمَتِي وَسِعَتْ كُلَّ شَيْءٍ",
+    islamicFr: "Ma miséricorde s'étend à toute chose. (Sourate Al-A'raf, 7:156)"
+  },
+  {
+    id: 14, category: "autre",
+    name: "Wudu Shorts", nameAr: "الطهارة",
+    price: 35,
+    icon: "الطهارة",
+    desc: "Short de sport en tissu technique léger, coupe ample, longueur mi-genou. Idéal pour la salle, le footing ou la maison. 'الطهارة' brodé discrètement sur la cuisse.",
+    story: "Avant chaque prière, le musulman se purifie. Le wudu n'est pas une contrainte — c'est un rituel de présence, un retour à soi, une préparation à rencontrer son Seigneur. Ces shorts sont pour l'athlète qui allie discipline physique et spirituelle.",
+    islamicAr: "إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ",
+    islamicFr: "Allah aime ceux qui se repentent et aime ceux qui se purifient. (Sourate Al-Baqara, 2:222)"
+  },
+  {
+    id: 15, category: "hoodie",
+    name: "Ghurba", nameAr: "غربة",
+    price: 67,
+    icon: "غربة",
+    desc: "Hoodie vintage washed, coloris gris cendre avec effet délavé unique. 'غربة' (l'étrangeté, l'exil spirituel) brodé dans le dos. Chaque pièce est légèrement différente.",
+    story: "Le Prophète ﷺ a dit : 'L'Islam a commencé étrange et redeviendra étrange. Bienheureux les étranges.' Ghurba, c'est l'honneur de tenir ses valeurs dans un monde qui les rejette. Ce hoodie est pour les étranges — et c'est un compliment.",
+    islamicAr: "بَدَأَ الْإِسْلَامُ غَرِيبًا وَسَيَعُودُ غَرِيبًا فَطُوبَى لِلْغُرَبَاءِ",
+    islamicFr: "L'Islam a commencé étrange et redeviendra étrange. Bienheureux les étranges. (Rapporté par Muslim)"
+  },
+  {
+    id: 16, category: "ensemble",
+    name: "Sujud Set", nameAr: "السجود",
+    price: 118, badge: "Nouveau",
+    icon: "السجود",
+    desc: "Ensemble prière premium : pantalon large coupe droite + chemise oversize à boutonnage. Tissu fluide et respirant. Marque calligraphique dorée sur le col. Élégant dans et hors de la mosquée.",
+    story: "Le moment du sujud est le plus proche que tu puisses être de ton Seigneur. Le front contre le sol, le roi et le pauvre sont égaux. Cet ensemble est pensé pour honorer ce moment de proximité divine.",
+    islamicAr: "أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِن رَّبِّهِ وَهُوَ سَاجِدٌ",
+    islamicFr: "Le serviteur est le plus proche de son Seigneur lorsqu'il est en prosternation. (Rapporté par Muslim)"
+  },
+  {
+    id: 17, category: "tshirt",
+    name: "Ihsan", nameAr: "إحسان",
+    price: 47,
+    icon: "إحسان",
+    desc: "T-shirt en lin et coton mélangés, légèrement texturé. Coupe droite premium. L'inscription 'إحسان' en sérigraphie dorée mate. Disponible en beige, blanc et noir.",
+    story: "Jibreel ﷺ demanda au Prophète ﷺ : 'Qu'est-ce que l'Ihsan ?' Il répondit : 'Adorer Allah comme si tu Le voyais. Si tu ne Le vois pas, sache qu'Il te voit.' Imagines-tu le changement si on appliquait ça à chaque action ?",
+    islamicAr: "أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ",
+    islamicFr: "Adorer Allah comme si tu Le voyais. (Extrait du Hadith Jibreel — Bukhari & Muslim)"
+  },
+  {
+    id: 18, category: "hoodie",
+    name: "Sabr Lourd", nameAr: "الثقيل",
+    price: 79, badge: "Premium",
+    icon: "الثقيل",
+    desc: "Hoodie ultra épais 500g — le lourd de la gamme. Double capuche, coutures renforcées. Poids comme du Sabr : costaud, solide, indéfectible. Logo brodé 3D en relief.",
+    story: "Il y a des jours où le Sabr pèse comme du plomb. Où chaque minute de patience est un combat. Ce hoodie est pensé pour ces jours-là. Lourd comme les épreuves, chaud comme la certitude qu'elles passeront.",
+    islamicAr: "وَلَنَبْلُوَنَّكُم بِشَيْءٍ مِّنَ الْخَوْفِ وَالْجُوعِ",
+    islamicFr: "Nous vous éprouverons certainement d'un peu de peur, de faim... Et donne la bonne nouvelle aux patients. (Sourate Al-Baqara, 2:155)"
+  },
+  {
+    id: 19, category: "autre",
+    name: "Mabrook Bag", nameAr: "مبروك",
+    price: 32,
+    icon: "مبروك",
+    desc: "Tote bag canvas épais 450g. Grande impression calligraphique 'مبروك' (Béni) en noir et or. Poignées longues renforcées. Pour le quotidien, pour les courses, pour la beauté simple.",
+    story: "Mabrook. Un mot qu'on dit aux mariés, aux diplômés, aux parents d'un nouveau-né. Il résume tout : que ce moment soit béni, que cette nouvelle vie soit bénie, que tu sois béni. Porte cette bénédiction avec toi.",
+    islamicAr: "بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ",
+    islamicFr: "Qu'Allah te bénisse et répande Sa bénédiction sur toi. (Formule du Prophète ﷺ pour les mariages)"
+  },
+  {
+    id: 20, category: "tshirt",
+    name: "Quwwa", nameAr: "قوّة",
+    price: 45,
+    icon: "قوّة",
+    desc: "T-shirt coupe musculaire en coton stretch 220g. 'قوّة' (Force) imprimé en grand sur le dos avec effet texturé. Pour ceux qui travaillent leur corps comme leur âme.",
+    story: "Le Prophète ﷺ a dit : 'Le croyant fort est meilleur et plus aimé d'Allah que le croyant faible.' La force n'est pas que physique — c'est la force de caractère, de volonté, de foi. Ce t-shirt est pour ceux qui cultivent toutes ces forces.",
+    islamicAr: "الْمُؤْمِنُ الْقَوِيُّ خَيْرٌ وَأَحَبُّ إِلَى اللَّهِ مِنَ الْمُؤْمِنِ الضَّعِيفِ",
+    islamicFr: "Le croyant fort est meilleur et plus aimé d'Allah que le croyant faible. (Rapporté par Muslim)"
+  },
+  {
+    id: 21, category: "hoodie",
+    name: "Layl", nameAr: "الليل",
+    price: 71,
+    icon: "الليل",
+    desc: "Hoodie bleu nuit profond, quasi noir. Broderie constellations minimalistes sur l'épaule. 'الليل' brodé dans le creux de la poche. Pour les veilleurs de nuit.",
+    story: "Dans le silence de la nuit, quand les distractions s'éteignent, le cœur s'ouvre. Qiyam al-Layl — la prière nocturne — est le secret des gens proches d'Allah. Ce hoodie est pour ceux qui connaissent la douceur de parler à Allah quand le monde dort.",
+    islamicAr: "تَتَجَافَىٰ جُنُوبُهُمْ عَنِ الْمَضَاجِعِ",
+    islamicFr: "Leurs flancs s'écartent des lits pour invoquer leur Seigneur. (Sourate As-Sajda, 32:16)"
+  },
+  {
+    id: 22, category: "ensemble",
+    name: "Akhira Set", nameAr: "الآخرة",
+    price: 125, badge: "Édition limitée",
+    icon: "الآخرة",
+    desc: "Ensemble luxe deux pièces : manteau long oversize + pantalon large. Coloris crème ivoire. 'الآخرة' brodé au fil doré sur le dos du manteau. Une pièce magistrale.",
+    story: "Tout ce que nous possédons dans ce monde est un prêt. Le vrai capital, c'est ce que nous envoyons devant nous. L'Akhira Set est une pièce de prestige qui rappelle que le prestige véritable n'est pas ici-bas.",
+    islamicAr: "وَمَا الْحَيَاةُ الدُّنْيَا إِلَّا مَتَاعُ الْغُرُورِ",
+    islamicFr: "La vie présente n'est que jouissance trompeuse. (Sourate Ali 'Imran, 3:185)"
+  }
+];
+
+let cart = [];
+let currentFilter = 'tous';
+
+// ── RENDER PRODUCTS ──
+function renderProducts(filter) {
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter === 'tous' ? products : products.filter(p => p.category === filter);
+  
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card" data-category="${p.category}" onclick="openModal(${p.id})">
+      <div class="product-image">
+        <div class="product-icon">${p.icon}</div>
+        ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}
+        <div class="product-overlay">
+          <div class="product-hadith">${p.islamicAr}</div>
+          <div class="product-hadith-fr">${p.islamicFr.substring(0, 80)}...</div>
+          <button class="overlay-btn">Voir le produit</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">${getCategoryLabel(p.category)}</div>
+        <div class="product-name">${p.name}</div>
+        <span class="product-name-ar">${p.nameAr}</span>
+        <div class="product-price">€${p.price}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function getCategoryLabel(cat) {
+  const labels = { hoodie: 'Hoodie', tshirt: 'T-Shirt', ensemble: 'Ensemble', autre: 'Accessoire' };
+  return labels[cat] || cat;
+}
+
+function filterProducts(filter, btn) {
+  currentFilter = filter;
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(filter);
+}
+
+// ── MODAL ──
+function openModal(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('modalIcon').textContent = p.icon;
+  document.getElementById('modalCategory').textContent = getCategoryLabel(p.category);
+  document.getElementById('modalName').textContent = p.name;
+  document.getElementById('modalNameAr').textContent = p.nameAr;
+  document.getElementById('modalPrice').textContent = `€${p.price}`;
+  document.getElementById('modalDesc').textContent = p.desc;
+  document.getElementById('modalStory').textContent = p.story;
+  document.getElementById('modalIslamicAr').textContent = p.islamicAr;
+  document.getElementById('modalIslamicFr').textContent = p.islamicFr;
+  document.getElementById('modalContent').dataset.productId = id;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) {
+    closeModalDirect();
+  }
+}
+
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function addToCart() {
+  const id = parseInt(document.getElementById('modalContent').dataset.productId);
+  const p = products.find(x => x.id === id);
+  cart.push(p);
+  document.querySelector('.cart-btn').textContent = `Panier (${cart.length})`;
+  closeModalDirect();
+  showToast(`${p.name} ajouté au panier ✓`);
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3200);
+}
+
+// ── CONTACT FORM ──
+function submitForm() {
+  showToast('Message envoyé ! Nous vous répondrons sous 24h, بإذن الله');
+}
+
+// ── NEWSLETTER ──
+function subscribeNewsletter() {
+  const input = document.querySelector('.newsletter-form input');
+  if (input.value.includes('@')) {
+    showToast('Bienvenue dans la famille Sabr ! 🌟');
+    input.value = '';
+  } else {
+    showToast('Veuillez entrer une adresse email valide');
+  }
+}
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── HAMBURGER ──
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+
+function closeMobile() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// ── REVEAL ON SCROLL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── KEYBOARD ESC ──
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModalDirect();
+});
+
+// ── INIT ──
+renderProducts('tous');
+
+// Observe new products after render
+setTimeout(() => {
+  document.querySelectorAll('.product-card').forEach((el, i) => {
+    el.style.animationDelay = `${i * 0.05}s`;
+  });
+}, 100);
+</script>
+</body>
+</html>
